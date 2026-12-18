@@ -56,25 +56,6 @@ python train.py --data data.yaml --size L --backbone hg --device 0 --batch 4
 
 Use three-channel images with YOLO box labels and consecutive class IDs starting at zero. The dataset YAML should specify `path`, `train`, `val` and `names`. Run `python train.py --help` for all options.
 
-### Python API and training settings
-
-```python
-from mtcq import train
-
-if __name__ == "__main__":
-    train(data="data.yaml", size="n", backbone="hg", device="cpu", workers=0)
-```
-
-Size and backbone names are case-insensitive. The script also accepts `HGNetv2-L` and `ResNet-18-VD`. Choose one device. Defaults include 640 px, batch 4, FP32, AdamW, up to 150 epochs and patience 15. Use a square input divisible by 32 with side length at least 128.
-
-By default, training starts from random weights. The reported experiments started from trained parent detectors and used staged fine-tuning, with a separate transfer step for ResNet-18-VD.
-
-### Dataset profiles and low-rank compression
-
-For each dataset and size, [scales.json](mtcq/scales.json) lists the layers to compress and the rank for each layer. The HG variants compress selected backbone, neck and decoder matrices. The R18 variants replace the backbone and three input projections while retaining the selected neck and decoder ranks.
-
-The original experiments selected ranks separately for each dataset. The training entry point matches **ordered class names** in the data YAML against [the three reference vocabularies](mtcq/model.py). It selects `pvel` for PVEL-AD (12 training classes), `solar` for Solar (4), or `pvmd` for PV-Multi-Defect (5). Unknown names use PVMD ranks. Use `--profile pvel`, `--profile solar` or `--profile pvmd` to override the ranks. Only the exact Solar vocabulary treats class 3 as panel area. All other vocabularies treat every class as a defect.
-
 ## Inference
 
 Set `IMAGE` to a local image and `WEIGHTS` to the `best_state.pt` file from your training run. Run the example from the repository root.
