@@ -1,0 +1,5 @@
+torch>=2.2
+torchvision>=0.17
+ultralytics==8.4.104
+scipy>=1.10
+PyYAML>=6.0

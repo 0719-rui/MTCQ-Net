@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+Ultralytics/
+runs/
+datasets/
+weights/
+data.yaml
+*.pt
+*.pth
+*.safetensors
+*.onnx
+*.engine
+.env
